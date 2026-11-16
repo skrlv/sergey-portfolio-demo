@@ -9,7 +9,12 @@ for (const p of projects) {
   assert(categories.some(([id])=>id===p.category), `Unknown category ${p.id}`);
   for (const key of ['name','subtitle','category','type','image','description','task','boundary']) assert(typeof p[key]==='string'&&p[key].trim(), `${p.id}: missing ${key}`);
   for (const key of ['scope','scenario']) assert(Array.isArray(p[key])&&p[key].length,`${p.id}: missing ${key}`);
-  for (const key of ['url','repo']) assert(new URL(p[key]).protocol === 'https:',`${p.id}: HTTPS required`);
+  assert(new URL(p.repo).protocol === 'https:',`${p.id}: HTTPS repository required`);
+  if (p.url) assert(new URL(p.url).protocol === 'https:',`${p.id}: HTTPS demo required`);
+  else assert(p.instructions && new URL(p.instructions).protocol === 'https:',`${p.id}: local launch instructions required without demo`);
+  if (p.instructions) assert(new URL(p.instructions).protocol === 'https:',`${p.id}: HTTPS instructions required`);
+  for (const key of ['version','verifiedAt','verificationNote','modeLabel']) assert(typeof p[key] === 'string' && p[key].trim(),`${p.id}: missing verification ${key}`);
+  if (p.commit) assert(/^[a-f0-9]{40}$/.test(p.commit),`${p.id}: full source commit required`);
   await access(`assets/projects/${p.image}`);
 }
 const dist = resolve('dist');
@@ -17,6 +22,7 @@ async function walk(dir) { const out=[]; for(const e of await readdir(dir,{withF
 const files = await walk(dist); let links=0; let pages=0;
 for (const file of files.filter(f=>f.endsWith('.html'))) {
   const html = await readFile(file,'utf8'); pages++;
+  assert(!/(?:file:\/\/|\/Users\/|localhost(?::|\/)|127\.0\.0\.1)/i.test(html),`${file}: private/local path in public HTML`);
   assert((html.match(/<h1[\s>]/g)||[]).length===1, `${file}: exactly one h1`);
   assert(html.includes('lang="ru"'),`${file}: language`);
   assert(html.includes('name="viewport"'),`${file}: viewport`);
@@ -32,3 +38,5 @@ for (const file of files.filter(f=>f.endsWith('.html'))) {
   for (const img of html.matchAll(/<img\b[^>]*>/g)) assert(/alt="[^"]+"/.test(img[0]),`${file}: image alt`);
 }
 console.log(`PASS: ${projects.length} project records; ${pages} pages; ${links} local references and anchors; images, heading and mobile metadata.`);
+
+for(const name of ['cases.json','release.json']){const raw=await readFile(`dist/${name}`,'utf8');assert(!/(?:file:\/\/|\/Users\/|localhost(?::|\/)|127\.0\.0\.1)/i.test(raw),`${name}: private/local path`);JSON.parse(raw);}
