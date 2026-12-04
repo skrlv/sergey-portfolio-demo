@@ -14,7 +14,7 @@
 <div id="catalog" class="catalog-lines" aria-live="polite"></div><p id="catalog-status" role="status">Загружаем лоты…</p><button id="retry" type="button" class="small" hidden>Повторить загрузку</button></section>
 <section class="order" id="order"><div class="section-head"><h2>Ваш заказ</h2><span>Оптовая заявка</span></div><div class="order-layout"><div><p id="basket-empty">Корзина пока пуста. Добавьте зерно из каталога.</p><ul id="basket" aria-label="Состав заказа"></ul><p class="total"><span>Итого</span><strong id="total">0 ₽</strong></p></div>
 <form id="checkout"><label for="customer">Имя или компания</label><input id="customer" name="customer" maxlength="120" required autocomplete="off" placeholder="Кофейня «Пример»"><label for="contact">Телефон или Telegram</label><input id="contact" name="contact" maxlength="180" required autocomplete="off" placeholder="@demo_coffee"><p class="hint">Для демонстрации подойдут вымышленные данные.</p><button class="button ink" id="submit-order" type="submit" disabled>Оформить заказ</button><p id="form-status" role="status"></p></form></div>
-<section id="order-confirmation" data-telegram-receipt tabindex="-1" hidden><p class="eyebrow">Квитанция</p><h3>Заказ оформлен.</h3><p id="receipt"></p><a class="button ink" id="claim" hidden>Открыть заказ в Telegram</a><button class="small" id="again" type="button">Собрать новый заказ</button></section></section></main>
+<section id="order-confirmation" data-telegram-receipt tabindex="-1" hidden><p class="eyebrow">Квитанция</p><h3>Заказ оформлен.</h3><p id="receipt"></p><a class="button ink" id="claim" hidden>Открыть заказ в Telegram</a><p id="manual-claim" hidden>Код для привязки заказа <code id="claim-code"></code> <button type="button" class="small" id="copy-code">Скопировать</button></p><button class="small" id="again" type="button">Собрать новый заказ</button></section></section></main>
 <footer><a href="#top">Тихий помол</a><span>Демонстрационный проект</span></footer><noscript>Для выбора зерна включите JavaScript.</noscript><script id="portable-catalog" type="application/json">{"project": "coffee", "services": [{"id": "diagnostics", "name": "Диагностика", "price": 2500, "minutes": 60}, {"id": "oil", "name": "Замена масла", "price": 1900, "minutes": 30}, {"id": "brakes", "name": "Проверка тормозов", "price": 2200, "minutes": 60}], "catalog": [{"sku": "BR-01", "name": "Бразилия Серрадо", "price": 1450, "unit": "1 кг"}, {"sku": "ET-02", "name": "Эфиопия Сидамо", "price": 1890, "unit": "1 кг"}, {"sku": "CO-03", "name": "Колумбия Уила", "price": 1690, "unit": "1 кг"}]}</script><script>/* The static demo deliberately makes no network requests. */
 (function () {
   'use strict';
@@ -255,14 +255,16 @@
     try{
       const {order}=await api('/api/coffee/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer,contact,items,request_id:requestKey})});
       $('receipt').textContent=order.id+' · '+items.reduce((sum,p)=>sum+p.qty,0)+' кг · '+money(order.total);
-      const link=$('claim');link.hidden=true;
+      const link=$('claim');link.hidden=true;$('manual-claim').hidden=true;$('copy-code').textContent='Скопировать';
       if(order.claim_code && /^[A-Za-z0-9_-]{1,60}$/.test(order.claim_code)&&/^[A-Za-z][A-Za-z0-9_]{2,31}$/.test(botName)){link.href='https://t.me/'+botName+'?start=order_'+order.claim_code;link.hidden=false;}
+      else if(order.claim_code && /^[A-Za-z0-9_-]{1,60}$/.test(order.claim_code)){$('claim-code').textContent=order.claim_code;$('manual-claim').hidden=false;}
       $('order-confirmation').hidden=false;$('checkout').hidden=true;$('order-confirmation').focus();$('form-status').textContent='';
       cart={};try{localStorage.removeItem(storageKey);}catch{} signature='';requestKey='';
     }catch(err){$('form-status').textContent=err.message||'Не удалось оформить заказ. Попробуйте снова.';}
     finally{pending=false;displayCart();}
   });
   $('again').addEventListener('click',()=>{$('order-confirmation').hidden=true;$('checkout').reset();$('checkout').hidden=false;$('lots').scrollIntoView();});
+  $('copy-code').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('claim-code').textContent);$('copy-code').textContent='Скопировано';}catch{$('copy-code').textContent='Выделите код и скопируйте';}});
   $('retry').addEventListener('click',loadCatalog);loadCatalog();
   api('/api/config').then(config=>{botName=config.coffee_bot_username||'';}).catch(()=>{});
 })();
