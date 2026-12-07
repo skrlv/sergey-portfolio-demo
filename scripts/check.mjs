@@ -29,7 +29,8 @@ for (const file of files.filter(f=>f.endsWith('.html'))) {
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const raw=match[1];
     if (/^(?:https?:|mailto:|data:)/.test(raw)) continue;
-    const [path,hash] = raw.split('#');
+    const [resource,hash] = raw.split('#');
+    const path = resource.split('?')[0];
     let target = path ? (path.startsWith('/') ? resolve(dist,'.'+path.replace(new URL(config.publicUrl).pathname.replace(/\/$/,''),'')) : resolve(dirname(file),path)) : file;
     if (path?.endsWith('/')) target = resolve(target,'index.html');
     await access(target).catch(()=>{throw new Error(`${file}: missing ${raw} (${target})`);}); links++;

@@ -136,7 +136,7 @@ export const projects = [
     "version": "1.0.0",
     "verifiedAt": "07.12.2026",
     "verificationNote": "Проверены переключение фото и схемы площади, синхронизация расчёта и сохранение демозаявки.",
-    "instructions": "https://github.com/skrlv/chisto-cleaning-demo/blob/27b598cc2d0953007b23b2feb9fa3f9e4dcf4209/README.md",
+    "instructions": "https://github.com/skrlv/chisto-cleaning-demo/blob/5fef46b56c7b81b89e795bda9f3cc2319f0a8273/README.md",
     "modeLabel": "Браузерное демо · серверный адаптер на заглушках"
   },
   {
@@ -172,7 +172,7 @@ export const projects = [
     "version": "2.0.0",
     "verifiedAt": "07.12.2026",
     "verificationNote": "Проверены увеличение фактуры, смена предмета и открытие его карточки.",
-    "instructions": "https://github.com/skrlv/obekt-design-demo/blob/4b73fbc82f5f9e8158a09a2e83f29fd5f1f77f2c/README.md",
+    "instructions": "https://github.com/skrlv/obekt-design-demo/blob/22678f2392b03655ce9478d34acb0292a4186119/README.md",
     "modeLabel": "Браузерное демо · локальный сервер отдельно"
   },
   {
@@ -599,7 +599,7 @@ export const projects = [
     "version": "Принятая локальная версия",
     "verifiedAt": "07.12.2026",
     "verificationNote": "Проверены смена проектов на фотоленте и открытие выбранного проекта.",
-    "instructions": "https://github.com/skrlv/forma-architecture-demo/blob/ee8ab3a61654201dc7aa7cc6476ca471d0586100/README.md",
+    "instructions": "https://github.com/skrlv/forma-architecture-demo/blob/2ff752083adee18941604cbb29eb4d60340bf327/README.md",
     "modeLabel": "Статическое браузерное демо"
   },
   {
@@ -629,7 +629,7 @@ export const projects = [
     "version": "1.0.0",
     "verifiedAt": "07.12.2026",
     "verificationNote": "Проверены смена кофе и цены пары, открытие карточки круассана и работа меню.",
-    "instructions": "https://github.com/skrlv/pauza-coffee-demo/blob/46b8214edf78603a5df61f4655e518e005cc0348/README.md",
+    "instructions": "https://github.com/skrlv/pauza-coffee-demo/blob/7e297982cf64efff862d66aa5aa146f7badae102/README.md",
     "modeLabel": "Статическое браузерное демо"
   },
   {
@@ -659,7 +659,7 @@ export const projects = [
     "version": "Принятая локальная версия",
     "verifiedAt": "07.12.2026",
     "verificationNote": "Проверены выбор точек на схеме прогулки, смена вида и подбор проживания.",
-    "instructions": "https://github.com/skrlv/tishe-retreat-demo/blob/a5f5a08d0aa6b2010dcba40130f1a475e776a9e7/README.md",
+    "instructions": "https://github.com/skrlv/tishe-retreat-demo/blob/648733b3a3e3c606a7212ced32e027886a0749f3/README.md",
     "modeLabel": "Статическое браузерное демо"
   }
 ];
