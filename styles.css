@@ -27,3 +27,13 @@
 
 .case-next{flex-wrap:wrap;gap:24px}.case-next>div{min-width:0}.case-next h2{overflow-wrap:anywhere}
 @media(max-width:600px){.case-hero h1{font-size:clamp(44px,12vw,65px);overflow-wrap:anywhere}}
+
+.showcase-cover { display: grid; align-items: end; position: relative; isolation: isolate; overflow: hidden; min-height: 320px; color: #ffffef; text-decoration: none; background: #3d4239; }
+.showcase-cover img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.showcase-cover::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#171a15dd,transparent 90%); }
+.showcase-cover div { padding: clamp(18px,3vw,44px); display: grid; justify-items: start; }
+.showcase-cover strong { font-size: clamp(55px,7.8vw,126px); letter-spacing: -.09em; line-height: 1; }
+.showcase-cover small,.showcase-cover span { font-weight: 600; }
+.showcase-cover span { margin-top: 12px; border-bottom: 1px solid currentColor; }
+@media(prefers-reduced-motion:no-preference) { .showcase-cover img { transition: transform .55s ease-out; } .showcase-cover:hover img { transform: scale(1.03); } }
+@media(max-width:650px) { .showcase-cover { min-height: 230px; } }
